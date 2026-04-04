@@ -1,115 +1,95 @@
----
-date: 2025-02-03 08:51:31
-layout: post
----
+# TaskFlow // Minimalist Desktop Planner
 
-# Task Tracker Flask App
-## Project Description
+TaskFlow is a sleek, modern task management application built with Python and Flask. Originally developed as a web application, it has been optimized to run natively as a standalone Windows desktop program using `FlaskWebGUI`. It features a custom dark-mode interface, seamless deadline tracking, and a timezone-agnostic database.
 
-This is a simple Task Manager application built with Flask. The application allows users to create, view, and manage tasks. Each task includes a title and a creation date in UTC Time.  
+## ✨ Key Features
+* **Native Desktop Experience:** Runs as a standalone window without browser tabs or search bars.
+* **Modern UI/UX:** Custom "Glassmorphism" dark mode styling with an intuitive, responsive Bento Grid layout.
+* **Precision Deadline Tracking:** Integrated with **Flatpickr** to bypass clunky native HTML5 inputs, ensuring perfect DateTime formatting between the frontend and the backend.
+* **Timezone Agnostic Backend:** All timestamps are securely stored in UTC and dynamically formatted for the local timezone on the dashboard.
 
-## Table of Contents
+## 🛠️ Technologies Used
+* **Backend:** Python 3, Flask, SQLAlchemy (SQLite)
+* **Frontend:** HTML5, Jinja2, Custom CSS, Bootstrap 4
+* **Forms & Validation:** Flask-WTF, WTForms
+* **Libraries:** `FlaskWebGUI` (Desktop Wrapper), `Flatpickr` (JavaScript Datetime Engine)
 
-* Project Description
-* Features
-* Prerequisites
-* Installation
-* Usage
-* Project Structure
+## 🚀 Quick Start & Installation
 
-## Features
+**1. Clone the repository**
+```bash
+git clone https://github.com/CodebyLK/Task-Manager.git
+cd "Task Manager"
+````
 
-* **Task Creation:** Add new tasks with a description and creation date.  
-* **View Tasks:** View a list of all tasks.  
-* **Edit Tasks:** Update the details of existing tasks.  
-* **Delete Tasks:** Remove tasks from the task list.  
-* Flask-SQLAlchemy for database management  
-* Timezone handling for timestamp accuracy.  
+**2. Set up a virtual environment**
 
-## Prerequisites
+```bash
+python -m venv env
+env\Scripts\activate
+```
 
-* Python 3.7 or higher
-* Flask  
-* Flask-SQLAlchemy  
+**3. Install dependencies**
 
-#  Installation 
+```bash
+pip install Flask Flask-SQLAlchemy Flask-WTF WTForms flaskwebgui
+```
 
-1. Clone the Repository  
-* git clone https://github.com/yourusername/task-manager-flask-app.git    **<font color="red"><b>not the actual repo. Needs to be changed</font></b>**
-* cd task-manager-flask-app  
+**4. Initialize the database**
+Run this in your terminal to build the initial `data.db` file:
 
-2. Create Virtual Environment
-* python -m venv env
+```bash
+python -c "from app import app, db; app.app_context().push(); db.create_all()"
+```
 
-3. Activate the Virtual Environment:  
-    * On Windows  
-    .\env\Scripts\activate
+## 💻 Running the Application
 
-    * On macOS/Linux  
-    source env/bin/activate
+**Desktop Mode (Default)**
+Run the application normally to launch the native desktop window:
 
-4. Install Dependencies
-    * pip install -r requirements.txt
+```bash
+python app.py
+```
 
-## Usage
+**Silent Desktop Shortcut (Windows)**
+To run the app without the background terminal:
 
-1. Set Environment Variables
-    * Create a .env file in the root directory and add the following:  
-    FLASK_APP=app
-    FLASK_ENV=development
+1.  Create a desktop shortcut.
+2.  Set the target to: `"[Path_to_Project]\env\Scripts\pythonw.exe" "[Path_to_Project]\app.py"`
+3.  Double-click to launch silently.
 
-2. Initialize the Database:  
-    flask shell  
-    > from app import db  
-    > db.create_all()  
-    > exit()  
+**Web Server Mode**
+To run it in a standard web browser, open `app.py` and swap the active runner:
 
-3. Run the Application:  
-    flask run
+```python
+if __name__ == '__main__':
+    # Standard Web Server
+    app.run(debug=True, host='0.0.0.0', port=8000)
+    
+    # Desktop App Mode
+    # FlaskUI(app=app, server="flask", width=1000, height=800).run()
+```
 
-4. Access the Application: Open your browser and go to http://127.0.0.1:5000.
+## 📂 Project Structure
 
-## Project Structure
+```text
+Task Manager/
+├── static/
+│   └── favicon.ico       # App window icon
+├── templates/
+│   ├── base.html         # Master layout & custom CSS
+│   ├── index.html        # Bento Grid dashboard
+│   ├── add.html          # Task creation form
+│   ├── edit.html         # Task modification form
+│   └── delete.html       # Deletion confirmation
+├── app.py                # App initialization & GUI wrapper
+├── forms.py              # WTForms data validation
+├── models.py             # SQLAlchemy database schema
+└── routes.py             # Core application logic
+```
 
-task-manager-flask-app/
-|
-|-app.py
-|-models.py
-|-forms.py
-|-routes.py
-|-data.db
-|-.env
-|-templates/
-     |-index.html
-     |-add.html
-     |-edit.html
-     |-delete.html
-     |-base.html
+## 👨‍💻 Author
 
-## Contributing
+**Lena**
 
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository.
-
-2. Create a new branch (git checkout -b feature-branch).
-
-3. Make your changes and commit (git commit -m 'Add some feature').
-
-4. Push to the branch (git push origin feature-branch).
-
-5. Open a pull request.
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for more information.
-
-## Acknowledgements
-
-* Flask Documentation: https://flask.palletsprojects.com/  
-* Flask-SQLAlchemy Documentation: https://flask-sqlalchemy.palletsprojects.com/  
-
-
-
-
-
+* [GitHub](https://github.com/CodebyLK)

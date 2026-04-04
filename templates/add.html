@@ -2,17 +2,22 @@
 
 {% block main %}
 <div class="container-fluid">
-  <form action="{{ url_for('add') }}" method="post">
-    {{ form.csrf_token }}
-    <div class="row">
-      <h3>Add Task</h3>
-      <div class="col">
-        {{ form.title(class="form-control") }}
-      </div>
-      <div class="col">
-        {{ form.submit(class="btn btn-primary") }}
-      </div>
-    </div>
-  </form>
+    <form method="POST" action="">
+        {{ form.hidden_tag() }}
+
+        <div class="row mb-4">
+            <div class="col-md-7">
+                <label style="color: var(--text-dim); font-size: 0.9rem;">Task Title</label>
+                {{ form.title(class="form-control", style="background: var(--bg); color: white; border: 1px solid rgba(255,255,255,0.1);", autofocus=True) }}
+            </div>
+
+            <div class="col-md-5">
+                <label style="color: var(--text-dim); font-size: 0.9rem;">Deadline (Optional)</label>
+                {{ form.due_date(class="form-control date-picker", style="background: var(--bg); color: white; border: 1px solid rgba(255,255,255,0.1);", placeholder="Click to select...") }}
+            </div>
+        </div>
+
+        {{ form.submit(class="btn-custom-primary w-100", style="padding: 0.75rem; font-size: 1.1rem;") }}
+    </form>
 </div>
 {% endblock %}
