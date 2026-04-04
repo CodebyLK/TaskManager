@@ -1,4 +1,4 @@
-# TaskFlow // Minimalist Desktop Planner
+# TaskFlow - Minimalist Desktop Planner
 
 TaskFlow is a sleek, modern task management application built with Python and Flask. Originally developed as a web application, it has been optimized to run natively as a standalone Windows desktop program using `FlaskWebGUI`. It features a custom dark-mode interface, seamless deadline tracking, and a timezone-agnostic database.
 
